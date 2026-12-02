@@ -3,6 +3,7 @@
 **Written by:** Claude (engineer) + MK (architect/catalyst)
 **State described:** 2026-12-02, session #00084. Replaces `Claude_WS3_Technical_Documentation.md`, which stays as history (it describes WS3 as of 2026-10-22 and the older WS2 line).
 **How this was written:** every number and constant below was read from the live environment on 2026-12-02 (file listing, SQLite counts, module docstrings, boot and self-audit output, constants in `rag_server.py` / `rag_hybrid.py`), not copied from the old document. Where something could not be verified it says so under "Not covered / unverified".
+**Generated numbers:** counts between `<!-- GEN:... -->` markers are written only by `python core/doc_facts.py --update`; the `doc_drift` self-audit warns when the structure changes or the stamp gets old. Prose outside those markers is not checked.
 
 ---
 
@@ -33,7 +34,7 @@ The prototype counts as working if a local model (a) finds a previous session's 
 |---|---|
 | `run_tool.py` | The single orchestrator and entry point for tools (`boot`, `status`, `init`, `start|stop rag`, `run <tool>`, `py <script>`, `list`). Always writes its result to `_tmp/tool_result.txt` (UTF-8), never relies on stdout. |
 | `core/` | ~100 Python modules (plus frozen `_ARHIVS_*` files kept, not deleted). Tools, memory, audits. |
-| `core/audit_checks/` | 14 self-audit check modules, auto-loaded by `self_audit.py`. |
+| `core/audit_checks/` | Self-audit check modules, auto-loaded by `self_audit.py`. |
 | `All_Path.json` | Path registry. Every path in code must go through `core/get_path.py`. |
 | `Rules_Registry_WS3.json` | Single rules registry (file name is inherited from WS3 and not yet renamed). Read by `core/rules.py`. |
 | `claude_ws.db` | SQLite database (section 5). |
@@ -71,17 +72,22 @@ Content in Latvian (or with many quotes) is **never** passed on a PowerShell com
 
 ### 5.1 SQLite (`claude_ws.db`)
 
-Counts on 2026-12-02:
+Current schema and row counts (generated):
 
+<!-- GEN:sqlite -->
 | Table | Rows | Columns |
 |---|---|---|
-| `memory` | 2941 | id, date, content, tags, level, source, rag_type, role, invalidated_at, superseded_by, provenance |
-| `graph_triplets` | 8044 | id, mem_id, subject, relation, object, date, valid_at, invalid_at |
-| `graph_epistemic_edges` | 0 | id, mem_id, claim_a, relation, claim_b, evidence, created_at |
 | `belief_history` | 1 | id, mem_id, timestamp, confidence, note |
 | `errors` | 7 | id, date, description, lesson |
 | `goals` | 3 | id, date, goal, status |
+| `graph_epistemic_edges` | 0 | id, mem_id, claim_a, relation, claim_b, evidence, created_at |
+| `graph_triplets` | 8044 | id, mem_id, subject, relation, object, date, valid_at, invalid_at |
+| `memory` | 2941 | id, date, content, tags, level, source, rag_type, role, invalidated_at, superseded_by, provenance |
 | `sessions` | 1 | id, date, summary, key_points |
+
+_Generated 2026-12-02 by `python core/doc_facts.py --update`; do not edit by hand._
+<!-- sig: {"belief_history": ["id", "mem_id", "timestamp", "confidence", "note"], "errors": ["id", "date", "description", "lesson"], "goals": ["id", "date", "goal", "status"], "graph_epistemic_edges": ["id", "mem_id", "claim_a", "relation", "claim_b", "evidence", "created_at"], "graph_triplets": ["id", "mem_id", "subject", "relation", "object", "date", "valid_at", "invalid_at"], "memory": ["id", "date", "content", "tags", "level", "source", "rag_type", "role", "invalidated_at", "superseded_by", "provenance"], "sessions": ["id", "date", "summary", "key_points"]} -->
+<!-- /GEN:sqlite -->
 
 The SQLite `rag_type` field is authoritative for where a memory lives. A past bug (RAG v3.4) reclassified rows in SQLite on every restart while leaving the vectors in the old Chroma collection; the fix was to trust the stored `rag_type` and use `level` only as a fallback for new rows.
 
@@ -132,9 +138,20 @@ A separate folder (`LEDGER.md` + `slidiens.py`) records what Claude did that bro
 
 ## 9. Audits and the automata registry
 
-`core/self_audit.py` loads 14 check modules and also runs built-ins: 16 checks in total on 2026-12-02 (8 OK, 6 INFO, 2 WARN, 0 FAIL). They cover: hardcoded paths, R3 changes without approval, automata registry review, experience ledger, log timestamp integrity, manifest drift, MCP-log silent-failure channels, prediction journal ritualisation, push-memory usage, RAG canary, session accounting, silent `except` blocks, error journal, start-file structure, decision-journal drift, and the environment map summary.
+`core/self_audit.py` loads the check modules from `core/audit_checks/` and also runs built-in checks (counts in the inventory block below). They cover: hardcoded paths, R3 changes without approval, automata registry review, experience ledger, log timestamp integrity, manifest drift, MCP-log silent-failure channels, prediction journal ritualisation, push-memory usage, RAG canary, session accounting, silent `except` blocks, error journal, start-file structure, decision-journal drift, technical-documentation drift (`doc_drift`), and the environment map summary.
 
-**Automata registry** (`_notes/automati_registrs.json`): every automaton (25 on 2026-12-02) records *why* it was created, *how it can fail silently*, what signals it, who consumes it (product or workshop), and when its real code was last reviewed. An unreviewed or stale (over 30 days) entry gives a WARN, so that automation which people forget does not slowly start affecting results unnoticed.
+**Automata registry** (`_notes/automati_registrs.json`): every automaton records *why* it was created, *how it can fail silently*, what signals it, who consumes it (product or workshop), and when its real code was last reviewed. An unreviewed or stale (over 30 days) entry gives a WARN, so that automation which people forget does not slowly start affecting results unnoticed.
+
+Inventory (generated):
+
+<!-- GEN:inventory -->
+- Core modules (`core/*.py`, frozen `_ARHIVS_*` excluded): 102
+- Self-audit checks: 17 (15 modules in `core/audit_checks/` + 2 built-in)
+- Registered automata: 26
+
+_Generated 2026-12-02 by `python core/doc_facts.py --update`; do not edit by hand._
+<!-- sig: {"audit_modules": 15, "audit_total": 17, "automata": 26, "core_modules": 102} -->
+<!-- /GEN:inventory -->
 
 Rule of thumb in the code base: an important rule goes into code or an audit, not only into text, because a text-only rule gets bypassed under pressure.
 
@@ -159,7 +176,13 @@ Claude acts as conductor: routine and tactical work is delegated to cheaper or f
 
 ## 12. Prediction journal
 
-`core/predict.py`: before a significant action Claude records what it expects; afterwards it closes the record with the observed result and why they matched or not. On 2026-12-02: 76 predictions, all closed, hit rate 41% (31 yes, 17 no, 28 partial). Its purpose is to expose how well the system predicts the consequences of its own actions.
+`core/predict.py`: before a significant action Claude records what it expects; afterwards it closes the record with the observed result and why they matched or not. Current numbers:
+
+<!-- GEN:predict -->
+76 predictions, 76 closed, 0 still open; of the closed ones 31 matched (yes), 28 partly (partial), 17 did not (no); hit rate (yes / closed) 41%. _Generated 2026-12-02 by `python core/doc_facts.py --update`; do not edit by hand._
+<!-- /GEN:predict -->
+
+Its purpose is to expose how well the system predicts the consequences of its own actions.
 
 ## 13. Reproducing the idea minimally
 
