@@ -1,6 +1,6 @@
 # Arhitektūra (īss pārskats, 2026-12-02)
 
-Šis ir īss, no reālā stāvokļa sastādīts pārskats. Pilnā tehniskā dokumentācija vēsturiski ir vairāk nekā 150 KB gara un pēdējo reizi atjaunota pirms vides atdalīšanas (WS3 → WS4), tāpēc tā šeit nav iekļauta.
+Šis ir īss, no reālā stāvokļa sastādīts pārskats latviešu valodā. Pilna, katrai vienībai piešķirta dokumentācija (angļu valodā): [TECHNICAL_DOCUMENTATION.md](TECHNICAL_DOCUMENTATION.md).
 
 ## Slāņi
 
