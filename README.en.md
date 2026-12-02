@@ -43,7 +43,7 @@ The measure is not "audit is green" but a measurable result on a real model.
 
 The current computer has no GPU. Every local-model call takes several minutes even for small models, so the environment cannot run on the local model it is designed for, and the central question cannot be measured: does a local model remember decisions and avoid repeating errors?
 
-Architecture overview (Latvian): [ARCHITECTURE.md](ARCHITECTURE.md).
+Architecture overview (Latvian): [ARCHITECTURE.md](ARCHITECTURE.md). Full technical documentation: [TECHNICAL_DOCUMENTATION.md](TECHNICAL_DOCUMENTATION.md).
 
 ## In this repository
 

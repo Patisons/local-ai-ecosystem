@@ -45,7 +45,7 @@ Mērs nav "audits zaļš", bet mērāms rezultāts uz īsta modeļa.
 
 Pašreizējam datoram nav grafiskās kartes. Katrs lokālā modeļa izsaukums prasa vairākas minūtes pat maziem modeļiem, tāpēc vidi nevar palaist uz lokāla modeļa, kam tā paredzēta, un nav iespējams izmērīt galveno: vai lokālais modelis atceras lēmumus un neatkārto kļūdas.
 
-Arhitektūras pārskats: [ARCHITECTURE.md](ARCHITECTURE.md).
+Arhitektūras pārskats: [ARCHITECTURE.md](ARCHITECTURE.md). Pilna tehniskā dokumentācija (angliski): [TECHNICAL_DOCUMENTATION.md](TECHNICAL_DOCUMENTATION.md).
 
 ## Piemēri šajā repozitorijā
 

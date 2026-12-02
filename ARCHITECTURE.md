@@ -1,6 +1,6 @@
 # Arhitektūra (īss pārskats, 2026-12-02)
 
-Šis ir īss, no reālā stāvokļa sastādīts pārskats latviešu valodā. Pilna, katrai vienībai piešķirta dokumentācija (angļu valodā): [TECHNICAL_DOCUMENTATION.md](TECHNICAL_DOCUMENTATION.md).
+Šis ir īss, no reālā stāvokļa sastādīts pārskats latviešu valodā. Pilna tehniskā dokumentācija (angliski): [TECHNICAL_DOCUMENTATION.md](TECHNICAL_DOCUMENTATION.md).
 
 ## Slāņi
 
